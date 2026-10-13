@@ -8,6 +8,11 @@ export const SITE_DATA = {
     mapEmbedUrl:
       "https://maps.google.com/maps?q=41.8070442,44.6916305&hl=en&z=15&output=embed",
   },
+  socials: {
+    facebook: "https://www.facebook.com/buggylandtbilisi",
+    instagram: "https://www.instagram.com/bagilend_tbilisi",
+    youtube: "https://www.youtube.com/@BUGGYLANDTBILISI",
+  },
   fleet: [
     {
       id: "atv",

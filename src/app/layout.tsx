@@ -36,11 +36,23 @@ const notoSansGeorgian = Noto_Sans_Georgian({
 });
 
 // ─── Metadata ──────────────────────────────────────────────────
+// This site's own address. Google must see tbilisioffroad.ge here, not buggy.ge.
+const SITE_URL = "https://tbilisioffroad.ge";
+const TITLE = "Off-Road Tours Tbilisi | Buggy, ATV & Jeep Rides";
+const DESCRIPTION =
+  "Off-road adventures in Tbilisi with Buggyland: buggy, ATV and extreme jeep tours on wild mountain trails above the city. Open daily 11:00–22:00. Book on WhatsApp.";
+
 export const metadata: Metadata = {
-  title: "Buggyland Tbilisi | Off-Road ATV, Buggy & Jeep Adventures",
-  description:
-    "Buggyland Tbilisi — Tbilisi's premier off-road adventure park. Ride ATVs, buggies and extreme jeeps through Georgia's wild terrain. Book your guided tour today!",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
+    "off road Tbilisi",
+    "off-road tours Tbilisi",
+    "buggy tour Tbilisi",
     "ATV Tbilisi",
     "buggy ride Georgia",
     "off-road adventures Tbilisi",
@@ -54,10 +66,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     alternateLocale: ["ka_GE", "ru_RU"],
-    title: "Buggyland Tbilisi | Off-Road ATV, Buggy & Jeep Adventures",
-    description:
-      "Tbilisi's premier off-road adventure park. Ride ATVs, buggies and extreme jeeps through Georgia's wild terrain.",
-    siteName: "Buggyland Tbilisi",
+    url: SITE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: "Tbilisi Off-Road by Buggyland",
     images: [
       {
         url: "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1280,h=960,fit=crop/m7VDn8EOk5uxpvLl/20260822_183119.jpg-x7HYA2ea2SloJ9i8.jpeg",
@@ -69,8 +81,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Buggyland Tbilisi | Off-Road Adventures",
-    description: "Ride ATVs, buggies and extreme jeeps through Tbilisi's wild trails.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1280,h=960,fit=crop/m7VDn8EOk5uxpvLl/20260822_183119.jpg-x7HYA2ea2SloJ9i8.jpeg"],
   },
   robots: {
@@ -99,7 +111,8 @@ const jsonLd = {
   name: "Buggyland Tbilisi",
   description:
     "Premier off-road adventure park in Tbilisi, Georgia offering ATV, buggy and jeep tours.",
-  url: "https://buggy.ge",
+  url: SITE_URL,
+  hasMap: "https://maps.app.goo.gl/JFNuYMccK921yY6JA",
   telephone: ["+995501100120", "+995574404444"],
   email: "ride@buggy.ge",
   address: {
@@ -109,7 +122,8 @@ const jsonLd = {
   },
   geo: {
     "@type": "GeoCoordinates",
-    // TODO(client): supply exact coordinates
+    latitude: 41.8070442,
+    longitude: 44.6916305,
   },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -122,10 +136,15 @@ const jsonLd = {
       "Saturday",
       "Sunday",
     ],
-    // TODO(client): supply exact hours
+    opens: "11:00",
+    closes: "22:00",
   },
   sameAs: [
-    // TODO(client): add social media URLs
+    "https://buggy.ge",
+    "https://www.facebook.com/buggylandtbilisi",
+    "https://www.instagram.com/bagilend_tbilisi",
+    "https://www.youtube.com/@BUGGYLANDTBILISI",
+    "https://maps.app.goo.gl/JFNuYMccK921yY6JA",
   ],
 };
 

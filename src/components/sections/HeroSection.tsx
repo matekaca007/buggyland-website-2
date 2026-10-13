@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { MessageCircle, Phone, Shield, GraduationCap, Smile, MapPin } from "lucide-react";
 import { useTranslations } from "@/lib/language-context";
 import { SITE_DATA } from "@/data/site-data";
-import { IMAGES } from "@/lib/images";
+import { HERO_SOURCES } from "@/lib/images";
 
 const TRUST_ICONS = [Shield, GraduationCap, Smile, MapPin];
 
@@ -33,15 +32,20 @@ export default function HeroSection() {
     >
       {/* Background Image Container with proper aspect ratio */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <Image
-          src={IMAGES.hero}
-          alt="ATV and buggy riders in Tbilisi"
-          fill
-          priority
-          quality={90}
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+        {/* Each screen picks its own size from HERO_SOURCES (sharp but light) */}
+        <picture>
+          <source media="(max-width: 767px)" srcSet={HERO_SOURCES.mobile} sizes="100vw" />
+          <source srcSet={HERO_SOURCES.wide} sizes="100vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={HERO_SOURCES.fallback}
+            alt="ATV and buggy riders in Tbilisi"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        </picture>
         {/* Layered dark overlays for guaranteed readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-brand-black/90 via-brand-black/60 to-brand-black/95" />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-black/90 via-brand-black/40 to-transparent" />

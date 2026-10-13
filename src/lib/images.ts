@@ -3,6 +3,31 @@
 
 const CDN = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=768,fit=crop/m7VDn8EOk5uxpvLl";
 
+// ─── Hero photo in several sizes ───────────────────────────────
+// The CDN resizes on the fly, so each screen downloads only the size it needs.
+// Phones get a tall (portrait) crop, bigger screens the full wide photo.
+// 972x2160 is the tallest crop the original (2880x2160) allows.
+// q=60 is plenty: the photo sits under dark overlays.
+const HERO_FILE = "m7VDn8EOk5uxpvLl/20260822_183119.jpg-x7HYA2ea2SloJ9i8.jpeg";
+const heroUrl = (opts: string) =>
+  `https://assets.zyrosite.com/cdn-cgi/image/format=auto,q=60,${opts}/${HERO_FILE}`;
+
+export const HERO_SOURCES = {
+  // Screens up to 767px wide (phones)
+  mobile: [
+    `${heroUrl("w=600,h=1330,fit=crop")} 600w`,
+    `${heroUrl("w=828,h=1840,fit=crop")} 828w`,
+    `${heroUrl("w=972,h=2160,fit=crop")} 972w`,
+  ].join(", "),
+  // Tablets, laptops, desktops
+  wide: [
+    `${heroUrl("w=1280,fit=scale-down")} 1280w`,
+    `${heroUrl("w=1600,fit=scale-down")} 1600w`,
+    `${heroUrl("w=1920,fit=scale-down")} 1920w`,
+  ].join(", "),
+  fallback: heroUrl("w=1600,fit=scale-down"),
+};
+
 // ─── Named hero / section images ────────────────────────────────
 export const IMAGES = {
   // Full-width hero — dramatic hillside group shot

@@ -4,6 +4,13 @@ import Link from "next/link";
 import { Phone, Mail, MessageCircle, Leaf } from "lucide-react";
 import { useTranslations } from "@/lib/language-context";
 import { SITE_DATA } from "@/data/site-data";
+import { FacebookIcon, InstagramIcon, YoutubeIcon } from "@/components/ui/SocialIcons";
+
+const SOCIAL_LINKS = [
+  { href: SITE_DATA.socials.facebook, label: "Facebook", Icon: FacebookIcon },
+  { href: SITE_DATA.socials.instagram, label: "Instagram", Icon: InstagramIcon },
+  { href: SITE_DATA.socials.youtube, label: "YouTube", Icon: YoutubeIcon },
+];
 
 const NAV_LINKS = [
   { href: "#fleet",        label: "Vehicles" },
@@ -50,6 +57,23 @@ export default function Footer() {
             <p className="georgian text-brand-gray-500 text-xs font-medium" lang="ka">
               ბაგილენდი თბილისი — ექსტრემალური ოფროუდ თავგადასავალი
             </p>
+
+            {/* Social media */}
+            <div className="flex items-center gap-3 mt-5">
+              {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-11 h-11 rounded-full bg-brand-gray-900 border border-brand-gray-800 flex items-center justify-center text-brand-gray-300 hover:text-brand-black hover:bg-brand-gold hover:border-brand-gold transition-colors"
+                  aria-label={`Buggyland on ${label}`}
+                  title={label}
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Quick Navigation */}

@@ -58,11 +58,12 @@ export default function ToursSection() {
         </div>
 
         {/* Tour Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {/* Tour cards (on phones: a sideways swipe row, so the page stays short) */}
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {SITE_DATA.tours.map((tour, idx) => (
             <article
               key={tour.title}
-              className="card group flex flex-col bg-brand-gray-900/90 border border-brand-gray-800 hover:border-brand-gold/60 transition-all duration-300 rounded-2xl overflow-hidden shadow-xl"
+              className="shrink-0 w-[85%] sm:w-[60%] md:w-auto snap-center card group flex flex-col bg-brand-gray-900/90 border border-brand-gray-800 hover:border-brand-gold/60 transition-all duration-300 rounded-2xl overflow-hidden shadow-xl"
               aria-label={tour.title}
             >
               {/* Tour Image */}
