@@ -20,6 +20,7 @@ One of two marketing websites for **Buggyland Tbilisi** (CMG Group). Live: **htt
 3. Hostinger → File Manager → `public_html` of tbilisioffroad.ge. Delete the old files (keep `.htaccess` / Google verification files if any)
 4. Drag in the loose files from `out/`: `404.html`, `index.html`, `index.txt`, `robots.txt`, `sitemap.xml`
 5. Upload `fix-_next.zip` → Extract → folder name `_next` (Overwrite ticked). Delete the zip from the server
+   - Do this while **in `public_html` itself**: don't open the `_next` folder first. *Type* `_next` in the name box; the file manager puts the files into `public_html/_next`. (Extracting from inside `_next` made an extra `_next/fix-_next` copy on 2026-10-13.)
 6. Open https://tbilisioffroad.ge, Ctrl+F5. Claude can check every live file against `out/`
 
 ## Where things are
