@@ -19,7 +19,7 @@ export const SITE_DATA = {
       title: "ATVs / Quad Bikes",
       badge: "2024–2026 Models",
       desc: "Exceptionally maneuverable and comfortable for exploration across wild tracks.",
-      specs: ["1-2 Riders", "Automatic", "Beginner Friendly"],
+      specs: ["1 Rider per Quad", "Automatic", "Beginner Friendly"],
       tag: "Popular",
     },
     {
