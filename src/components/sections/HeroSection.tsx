@@ -142,9 +142,9 @@ export default function HeroSection() {
       <div className="relative z-10 section-container w-full mt-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-brand-green/30 rounded-2xl overflow-hidden bg-brand-gray-950/90 backdrop-blur-xl border border-brand-green/40 shadow-[0_10px_40px_rgba(0,0,0,0.8)]">
           {[
-            { num: "500+", label: "Riders Thrilled" },
+            { num: "37",   label: "Google Reviews" },
             { num: "3",    label: "Vehicle Types"  },
-            { num: "5.0 ★", label: "Top Rated"      },
+            { num: "4.7 ★", label: "On Google"      },
             { num: "7 / 7", label: "Open Every Day" },
           ].map((stat) => (
             <div

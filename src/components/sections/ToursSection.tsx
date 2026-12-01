@@ -5,6 +5,7 @@ import { Clock, MessageCircle, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useTranslations } from "@/lib/language-context";
 import { SITE_DATA } from "@/data/site-data";
 import { IMAGES } from "@/lib/images";
+import { TOUR_FROM, fmt, priceStrings } from "@/data/prices";
 
 const TOUR_IMAGES = [
   IMAGES.tours.dayTrip,
@@ -23,8 +24,9 @@ function buildWhatsApp(msg: string) {
 }
 
 export default function ToursSection() {
-  const { t: dict } = useTranslations();
+  const { t: dict, locale } = useTranslations();
   const t = dict.tours;
+  const ps = priceStrings(locale);
 
   return (
     <section
@@ -93,6 +95,9 @@ export default function ToursSection() {
                   <p className="text-brand-gray-300 text-sm leading-relaxed">
                     {tour.desc}
                   </p>
+                  <a href="#prices" className="inline-block mt-3 font-heading font-extrabold text-xl text-brand-gold hover:underline">
+                    {TOUR_FROM[idx] != null ? ps.from(fmt(TOUR_FROM[idx] as number)) : ps.onRequest}
+                  </a>
                 </div>
 
                 {/* Features List */}
